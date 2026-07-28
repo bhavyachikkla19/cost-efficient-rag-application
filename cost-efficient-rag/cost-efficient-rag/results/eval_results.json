@@ -1,0 +1,120 @@
+{
+  "timestamp": "2026-07-28 11:27:29",
+  "total_eval_duration_sec": 20.89,
+  "retrieval_metrics": {
+    "dataset_size": 20,
+    "mean_mrr": 0.775,
+    "latency_p50_ms": 22.57239818572998,
+    "latency_p95_ms": 28.83409261703492,
+    "metrics_by_k": {
+      "k=1": {
+        "recall": 0.625,
+        "hit_rate": 0.75,
+        "ndcg": 0.75,
+        "context_precision": 0.75
+      },
+      "k=3": {
+        "recall": 0.8,
+        "hit_rate": 0.8,
+        "ndcg": 0.7775325271359822,
+        "context_precision": 0.35
+      },
+      "k=5": {
+        "recall": 0.8,
+        "hit_rate": 0.8,
+        "ndcg": 0.7775325271359822,
+        "context_precision": 0.21000000000000002
+      }
+    }
+  },
+  "answer_quality_metrics": {
+    "dataset_size": 20,
+    "mean_faithfulness": 0.8804,
+    "mean_relevance": 0.4646,
+    "mean_exact_match": 0.1,
+    "mean_f1_score": 0.1942,
+    "sample_details": [
+      {
+        "id": "q1",
+        "question": "What is the monthly baseline cost of a minimal managed vector database cluster?",
+        "ground_truth": "A baseline 1-node managed vector database cluster costs between $70 to $300 per month regardless of query activity.",
+        "generated_answer": "Based on the provided context, # Cloud Architecture & Cost Optimization Guide\n\n## Section 1: Serverless Vector Databases vs Managed Cloud Pods\nTraditional managed vector databases (such as Pinecone Standard or Weaviate Cloud) run dedicated, always-on infrastructure pods. [Doc: cloud_architecture.md, Chunk: 1d679fdb6c4c8e79fcce30826578f9ca4ca791d47a382fecfad169c1b81558c1] [Doc: cloud_architecture.md, Chunk: 0d12f74809647f0b1cf914d88bc6ca8c7d2076dddcfd02c845df21cec3d0bda9]",
+        "faithfulness": 0.7941176470588235,
+        "relevance": 0.2846153846153846,
+        "exact_match": 0.0,
+        "f1_score": 0.06557377049180327,
+        "fallback_triggered": false
+      },
+      {
+        "id": "q2",
+        "question": "Why do embedded vector databases like LanceDB have zero idle compute costs?",
+        "ground_truth": "Embedded vector databases run directly inside the application process or on disk and store vector index files in object storage (S3/EBS), incurring zero idle compute cost.",
+        "generated_answer": "Based on the provided context, # Cloud Architecture & Cost Optimization Guide\n\n## Section 1: Serverless Vector Databases vs Managed Cloud Pods\nTraditional managed vector databases (such as Pinecone Standard or Weaviate Cloud) run dedicated, always-on infrastructure pods. [Doc: cloud_architecture.md, Chunk: 1d679fdb6c4c8e79fcce30826578f9ca4ca791d47a382fecfad169c1b81558c1] [Doc: cloud_architecture.md, Chunk: 0d12f74809647f0b1cf914d88bc6ca8c7d2076dddcfd02c845df21cec3d0bda9]",
+        "faithfulness": 0.7941176470588235,
+        "relevance": 0.35200000000000004,
+        "exact_match": 0.0,
+        "f1_score": 0.2028985507246377,
+        "fallback_triggered": false
+      },
+      {
+        "id": "q3",
+        "question": "How many bytes of storage does a 384-dimensional float32 vector require?",
+        "ground_truth": "A 384-dimensional float32 vector requires 1,536 bytes (~1.54 KB) because each float32 dimension takes 4 bytes.",
+        "generated_answer": "I do not have sufficient information in the provided context to answer this question.",
+        "faithfulness": 1.0,
+        "relevance": 0.5,
+        "exact_match": 0.0,
+        "f1_score": 0.0,
+        "fallback_triggered": true
+      }
+    ]
+  },
+  "cost_analysis": {
+    "assumptions": {
+      "embedding_model": "all-MiniLM-L6-v2",
+      "embedding_dimension": 384,
+      "bytes_per_float32_dim": 4,
+      "raw_vector_size_kb": 1.54,
+      "metadata_size_kb": 0.5,
+      "total_chunk_size_kb": 2.04,
+      "storage_rate_per_gb_month_usd": 0.08,
+      "monthly_query_volume": 50000,
+      "managed_db_reference": "Pinecone Standard Pod Architecture ($70/pod/mo base)"
+    },
+    "scaling_table": [
+      {
+        "vector_scale_label": "100,000",
+        "vector_count": 100000,
+        "raw_index_size_gb": 0.19,
+        "embedded_storage_cost_usd": 0.02,
+        "embedded_compute_alloc_usd": 5.0,
+        "embedded_total_monthly_usd": 5.02,
+        "managed_db_monthly_usd": 70.0,
+        "monthly_savings_usd": 64.98,
+        "savings_percentage": 92.84
+      },
+      {
+        "vector_scale_label": "1,000,000",
+        "vector_count": 1000000,
+        "raw_index_size_gb": 1.9,
+        "embedded_storage_cost_usd": 0.15,
+        "embedded_compute_alloc_usd": 15.0,
+        "embedded_total_monthly_usd": 15.15,
+        "managed_db_monthly_usd": 280.0,
+        "monthly_savings_usd": 264.85,
+        "savings_percentage": 94.59
+      },
+      {
+        "vector_scale_label": "10,000,000",
+        "vector_count": 10000000,
+        "raw_index_size_gb": 18.96,
+        "embedded_storage_cost_usd": 1.52,
+        "embedded_compute_alloc_usd": 45.0,
+        "embedded_total_monthly_usd": 46.52,
+        "managed_db_monthly_usd": 1400.0,
+        "monthly_savings_usd": 1353.48,
+        "savings_percentage": 96.68
+      }
+    ]
+  }
+}

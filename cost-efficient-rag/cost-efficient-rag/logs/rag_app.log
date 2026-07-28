@@ -1,0 +1,125 @@
+2026-07-28 11:26:14 | INFO | __main__:main:21 - ===========================================
+2026-07-28 11:26:14 | INFO | __main__:main:22 -  Starting Full RAG Evaluation Harness Suite 
+2026-07-28 11:26:14 | INFO | __main__:main:23 - ===========================================
+2026-07-28 11:26:14 | INFO | __main__:main:28 - Executing Layer 1: Retrieval Metrics Evaluation...
+2026-07-28 11:26:14 | INFO | src.vector_store:__init__:29 - Loading SentenceTransformer model: all-MiniLM-L6-v2
+2026-07-28 11:26:24 | INFO | __main__:main:21 - ===========================================
+2026-07-28 11:26:24 | INFO | __main__:main:22 -  Starting Full RAG Evaluation Harness Suite 
+2026-07-28 11:26:24 | INFO | __main__:main:23 - ===========================================
+2026-07-28 11:26:24 | INFO | __main__:main:28 - Executing Layer 1: Retrieval Metrics Evaluation...
+2026-07-28 11:26:24 | INFO | src.vector_store:__init__:29 - Loading SentenceTransformer model: all-MiniLM-L6-v2
+2026-07-28 11:26:32 | WARNING | src.vector_store:__init__:34 - Failed to load SentenceTransformer: [Errno 22] Invalid argument. Falling back to normalized mock embeddings.
+2026-07-28 11:26:32 | INFO | eval.evaluate_retrieval:evaluate_retrieval:93 - Ingesting raw document corpus for evaluation...
+2026-07-28 11:26:32 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'cloud_architecture.md': Generated 4 chunks, New: 4, Skipped (Duplicates): 0
+2026-07-28 11:26:32 | DEBUG | src.vector_store:embed_texts:47 - Using hash-deterministic fallback embedding generation
+2026-07-28 11:26:54 | INFO | src.vector_store:__init__:32 - SentenceTransformer loaded successfully. Embedding dimension: 384
+2026-07-28 11:26:54 | INFO | eval.evaluate_retrieval:evaluate_retrieval:93 - Ingesting raw document corpus for evaluation...
+2026-07-28 11:26:54 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'cloud_architecture.md': Generated 4 chunks, New: 4, Skipped (Duplicates): 0
+2026-07-28 11:26:54 | INFO | src.vector_store:upsert_chunks:120 - Created new LanceDB table 'rag_chunks' with 4 records.
+2026-07-28 11:26:54 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'rag_best_practices.html': Generated 5 chunks, New: 5, Skipped (Duplicates): 0
+2026-07-28 11:26:55 | INFO | src.vector_store:upsert_chunks:123 - Appended 5 new vectors to LanceDB table 'rag_chunks'.
+2026-07-28 11:26:55 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'vector_search_guide.pdf': Generated 2 chunks, New: 2, Skipped (Duplicates): 0
+2026-07-28 11:26:55 | INFO | src.vector_store:upsert_chunks:123 - Appended 2 new vectors to LanceDB table 'rag_chunks'.
+2026-07-28 11:26:56 | INFO | __main__:main:32 - Executing Layer 2: Answer Quality & Groundedness Evaluation...
+2026-07-28 11:26:56 | INFO | src.vector_store:__init__:29 - Loading SentenceTransformer model: all-MiniLM-L6-v2
+2026-07-28 11:27:01 | INFO | src.vector_store:__init__:32 - SentenceTransformer loaded successfully. Embedding dimension: 384
+2026-07-28 11:27:01 | INFO | src.vector_store:_init_table:85 - Connected to LanceDB table 'rag_chunks' with 11 records.
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the monthly baseline cost of a m...' | Ret: 159.65ms | Gen: 0.0ms | Chunks: 3 | Tokens: 700 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'Why do embedded vector databases like La...' | Ret: 56.79ms | Gen: 0.0ms | Chunks: 3 | Tokens: 752 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How many bytes of storage does a 384-dimensional float32 vector require?'. Max Similarity: 0.110 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How many bytes of storage does a 384-dim...' | Ret: 42.02ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the total raw index size for 1,0...' | Ret: 96.05ms | Gen: 0.0ms | Chunks: 3 | Tokens: 676 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How can self-hosted embedded vector indexes achieve high availability?'. Max Similarity: 0.232 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How can self-hosted embedded vector inde...' | Ret: 53.2ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What are the trade-offs between small ch...' | Ret: 46.91ms | Gen: 0.0ms | Chunks: 3 | Tokens: 588 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What chunk overlap percentage is recommended to avoid losing key sentences across chunk boundaries?'. Max Similarity: 0.182 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What chunk overlap percentage is recomme...' | Ret: 30.1ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How does the ingestion pipeline ensure idempotent re-ingestion?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How does the ingestion pipeline ensure i...' | Ret: 31.07ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How does the grounded system prompt enfo...' | Ret: 26.72ms | Gen: 0.0ms | Chunks: 3 | Tokens: 498 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the similarity score range for c...' | Ret: 28.84ms | Gen: 0.0ms | Chunks: 3 | Tokens: 682 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What does Recall@k measure in retrieval evaluation?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What does Recall@k measure in retrieval ...' | Ret: 40.73ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What does Mean Reciprocal Rank (MRR) evaluate?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What does Mean Reciprocal Rank (MRR) eva...' | Ret: 28.99ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What is the difference between p50 and p95 latency metrics?'. Max Similarity: 0.174 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the difference between p50 and p...' | Ret: 37.75ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:01 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What happens if a query has no relevant chunks above the similarity threshold?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:01 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What happens if a query has no relevant ...' | Ret: 31.27ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:02 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What quantum computing algorithms are used for vector retrieval in this system?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:02 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What quantum computing algorithms are us...' | Ret: 31.5ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:02 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How does nDCG@k account for item ranking order?'. Max Similarity: 0.088 < Threshold: 0.25
+2026-07-28 11:27:02 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How does nDCG@k account for item ranking...' | Ret: 44.03ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:02 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What are the storage components included in each vector chunk record?'. Max Similarity: 0.034 < Threshold: 0.25
+2026-07-28 11:27:02 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What are the storage components included...' | Ret: 29.56ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:02 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What formula is used to generate deterministic chunk IDs?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:02 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What formula is used to generate determi...' | Ret: 25.22ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:02 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the recommended range for chunk ...' | Ret: 28.18ms | Gen: 0.0ms | Chunks: 3 | Tokens: 590 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:02 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'Who won the FIFA World Cup in 1970?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:02 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'Who won the FIFA World Cup in 1970?...' | Ret: 30.43ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:02 | INFO | __main__:main:36 - Executing Layer 3: Infrastructure Cost Analysis...
+2026-07-28 11:27:02 | INFO | __main__:main:65 - Evaluation complete in 37.26s.
+2026-07-28 11:27:02 | INFO | __main__:main:66 - Results saved to 'results/eval_results.json' and 'results/cost_benchmark_table.md'.
+2026-07-28 11:27:08 | INFO | __main__:main:21 - ===========================================
+2026-07-28 11:27:08 | INFO | __main__:main:22 -  Starting Full RAG Evaluation Harness Suite 
+2026-07-28 11:27:08 | INFO | __main__:main:23 - ===========================================
+2026-07-28 11:27:08 | INFO | __main__:main:28 - Executing Layer 1: Retrieval Metrics Evaluation...
+2026-07-28 11:27:17 | INFO | src.vector_store:__init__:24 - Loading SentenceTransformer model: all-MiniLM-L6-v2
+2026-07-28 11:27:23 | INFO | src.vector_store:__init__:27 - Loaded SentenceTransformer successfully. Dimension: 384
+2026-07-28 11:27:23 | INFO | src.vector_store:_init_table:95 - Connected to LanceDB table 'rag_chunks' with 11 records.
+2026-07-28 11:27:23 | INFO | __main__:main:32 - Executing Layer 2: Answer Quality & Groundedness Evaluation...
+2026-07-28 11:27:23 | INFO | src.vector_store:__init__:24 - Loading SentenceTransformer model: all-MiniLM-L6-v2
+2026-07-28 11:27:28 | INFO | src.vector_store:__init__:27 - Loaded SentenceTransformer successfully. Dimension: 384
+2026-07-28 11:27:28 | INFO | src.vector_store:_init_table:95 - Connected to LanceDB table 'rag_chunks' with 11 records.
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the monthly baseline cost of a m...' | Ret: 25.29ms | Gen: 0.0ms | Chunks: 3 | Tokens: 700 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'Why do embedded vector databases like La...' | Ret: 17.54ms | Gen: 0.0ms | Chunks: 3 | Tokens: 752 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:28 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How many bytes of storage does a 384-dimensional float32 vector require?'. Max Similarity: 0.110 < Threshold: 0.25
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How many bytes of storage does a 384-dim...' | Ret: 22.1ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the total raw index size for 1,0...' | Ret: 20.39ms | Gen: 0.0ms | Chunks: 3 | Tokens: 676 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:28 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How can self-hosted embedded vector indexes achieve high availability?'. Max Similarity: 0.232 < Threshold: 0.25
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How can self-hosted embedded vector inde...' | Ret: 18.23ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What are the trade-offs between small ch...' | Ret: 21.0ms | Gen: 0.0ms | Chunks: 3 | Tokens: 588 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:28 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What chunk overlap percentage is recommended to avoid losing key sentences across chunk boundaries?'. Max Similarity: 0.182 < Threshold: 0.25
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What chunk overlap percentage is recomme...' | Ret: 19.66ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:28 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How does the ingestion pipeline ensure idempotent re-ingestion?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How does the ingestion pipeline ensure i...' | Ret: 21.26ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How does the grounded system prompt enfo...' | Ret: 18.18ms | Gen: 0.0ms | Chunks: 3 | Tokens: 498 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the similarity score range for c...' | Ret: 54.32ms | Gen: 0.0ms | Chunks: 3 | Tokens: 682 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:28 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What does Recall@k measure in retrieval evaluation?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What does Recall@k measure in retrieval ...' | Ret: 29.39ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:28 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What does Mean Reciprocal Rank (MRR) evaluate?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:28 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What does Mean Reciprocal Rank (MRR) eva...' | Ret: 19.61ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What is the difference between p50 and p95 latency metrics?'. Max Similarity: 0.174 < Threshold: 0.25
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the difference between p50 and p...' | Ret: 21.02ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What happens if a query has no relevant chunks above the similarity threshold?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What happens if a query has no relevant ...' | Ret: 21.3ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What quantum computing algorithms are used for vector retrieval in this system?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What quantum computing algorithms are us...' | Ret: 22.54ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'How does nDCG@k account for item ranking order?'. Max Similarity: 0.088 < Threshold: 0.25
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'How does nDCG@k account for item ranking...' | Ret: 17.96ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What are the storage components included in each vector chunk record?'. Max Similarity: 0.034 < Threshold: 0.25
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What are the storage components included...' | Ret: 17.74ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'What formula is used to generate deterministic chunk IDs?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What formula is used to generate determi...' | Ret: 22.32ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the recommended range for chunk ...' | Ret: 19.85ms | Gen: 0.0ms | Chunks: 3 | Tokens: 590 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:29 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'Who won the FIFA World Cup in 1970?'. Max Similarity: 0.000 < Threshold: 0.25
+2026-07-28 11:27:29 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'Who won the FIFA World Cup in 1970?...' | Ret: 18.46ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:27:29 | INFO | __main__:main:36 - Executing Layer 3: Infrastructure Cost Analysis...
+2026-07-28 11:27:29 | INFO | __main__:main:65 - Evaluation complete in 20.89s.
+2026-07-28 11:27:29 | INFO | __main__:main:66 - Results saved to 'results/eval_results.json' and 'results/cost_benchmark_table.md'.
+2026-07-28 11:27:42 | INFO | src.vector_store:__init__:24 - Loading SentenceTransformer model: all-MiniLM-L6-v2
+2026-07-28 11:27:48 | INFO | src.vector_store:__init__:27 - Loaded SentenceTransformer successfully. Dimension: 384
+2026-07-28 11:27:48 | INFO | src.vector_store:_init_table:95 - Connected to LanceDB table 'rag_chunks' with 11 records.
+2026-07-28 11:27:48 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'cloud_architecture.md': Generated 4 chunks, New: 0, Skipped (Duplicates): 4
+2026-07-28 11:27:48 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'cloud_architecture.md': Generated 4 chunks, New: 0, Skipped (Duplicates): 4
+2026-07-28 11:27:48 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the monthly cost of a managed ve...' | Ret: 32.72ms | Gen: 0.0ms | Chunks: 3 | Tokens: 694 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:27:48 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'Who won the World Cup in 1970?'. Max Similarity: 0.000 < Threshold: 0.5
+2026-07-28 11:27:48 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'Who won the World Cup in 1970?...' | Ret: 20.64ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True
+2026-07-28 11:28:08 | INFO | src.vector_store:__init__:24 - Loading SentenceTransformer model: all-MiniLM-L6-v2
+2026-07-28 11:28:14 | INFO | src.vector_store:__init__:27 - Loaded SentenceTransformer successfully. Dimension: 384
+2026-07-28 11:28:14 | INFO | src.vector_store:_init_table:95 - Connected to LanceDB table 'rag_chunks' with 11 records.
+2026-07-28 11:28:14 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'cloud_architecture.md': Generated 4 chunks, New: 0, Skipped (Duplicates): 4
+2026-07-28 11:28:14 | INFO | src.ingestion:process_document_idempotent:147 - Processed 'cloud_architecture.md': Generated 4 chunks, New: 0, Skipped (Duplicates): 4
+2026-07-28 11:28:14 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'What is the monthly cost of a managed ve...' | Ret: 32.27ms | Gen: 0.0ms | Chunks: 3 | Tokens: 694 | Cost: $0.000000 | Fallback: False
+2026-07-28 11:28:14 | INFO | src.rag_pipeline:query:130 - Fallback triggered for query 'Who won the World Cup in 1970?'. Max Similarity: 0.000 < Threshold: 0.5
+2026-07-28 11:28:14 | INFO | src.logger:log_query_metrics:50 - Query Executed: 'Who won the World Cup in 1970?...' | Ret: 19.71ms | Gen: 0.0ms | Chunks: 0 | Tokens: 14 | Cost: $0.000000 | Fallback: True

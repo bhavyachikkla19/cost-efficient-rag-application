@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 750 >>
+stream
+BT
+/F1 16 Tf
+50 720 Td
+(Vector Search Metrics and Benchmark Guide) Tj
+/F1 12 Tf
+0 -30 Td
+(1. Similarity Metrics in High-Dimensional Vector Spaces) Tj
+0 -20 Td
+(Cosine similarity measures the cosine of the angle between two non-zero vectors.) Tj
+0 -15 Td
+(It ranges from -1.0 to +1.0, where 1.0 indicates identical directional orientation.) Tj
+0 -30 Td
+(2. Information Retrieval Metrics) Tj
+0 -20 Td
+(Recall at k measures the proportion of gold relevant items retrieved in top k results.) Tj
+0 -15 Td
+(Mean Reciprocal Rank or MRR evaluates the reciprocal rank of the first relevant chunk.) Tj
+0 -15 Td
+(nDCG at k measures normalized discounted cumulative gain considering item rank order.) Tj
+0 -30 Td
+(3. Latency Metrics: p50 and p95 Query Performance) Tj
+0 -20 Td
+(p50 latency represents the median response time across all user queries.) Tj
+0 -15 Td
+(p95 latency tracks the 95th percentile latency bound for tail response times.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000244 00000 n 
+0000001045 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1115
+%%EOF

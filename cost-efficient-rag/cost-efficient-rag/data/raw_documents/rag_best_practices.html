@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Best Practices & Production Guidelines</title>
+</head>
+<body>
+    <h1>Production RAG Best Practices</h1>
+    
+    <div class="section" id="chunking">
+        <h2>Chunking Strategy & Overlap Optimization</h2>
+        <p>Chunking is a fundamental step in Retrieval-Augmented Generation. Small chunks (e.g., 200-500 characters) preserve granular semantic detail and improve retrieval precision, whereas large chunks (1000+ characters) provide richer background context but risk introducing noise into the LLM context window.</p>
+        <p>A chunk overlap of 10% to 20% (e.g., 50 characters for a 500-character chunk) ensures that key sentences spanning chunk boundaries are not truncated or lost during semantic search.</p>
+    </div>
+
+    <div class="section" id="idempotency">
+        <h2>Idempotent Re-Ingestion with SHA-256 Hashing</h2>
+        <p>In production document pipelines, re-running ingestion jobs without deduplication leads to duplicate vector embeddings, bloated vector stores, and degraded retrieval accuracy. To achieve idempotency, each chunk is assigned a deterministic SHA-256 hash computed from its source document path, chunk index, and exact text content.</p>
+        <p>Before upserting vectors into LanceDB, the system queries existing IDs in the table and skips any chunk ID that already exists.</p>
+    </div>
+
+    <div class="section" id="citation">
+        <h2>Grounded Prompting & Citation Enforcement</h2>
+        <p>To eliminate LLM hallucinations, the prompt template requires strict grounding. The system prompt instructs the model to generate citations using explicit chunk tags like [Doc: filename, Chunk: chunk_id]. If retrieved chunks lack sufficient information, the model must output a standard fallback statement.</p>
+    </div>
+</body>
+</html>
